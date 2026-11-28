@@ -9,8 +9,9 @@ app.use(express.json());
 app.use(cors());
 
 const authRoutes = require('./routes/authRoutes');
+const itemRoutes = require('./routes/itemRoutes');
 app.use('/api/auth', authRoutes);
-
+app.use('/api/items', itemRoutes);
 app.get('/', (req, res) => {
   res.send('Campus Lost & Found API is running...');
 });
