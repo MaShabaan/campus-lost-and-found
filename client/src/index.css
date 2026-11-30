@@ -11,3 +11,18 @@ body {
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.btn:focus,
+.btn:active:focus {
+  border-color: #b89b72 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.form-check-input:checked {
+  background-color: #6a512d;
+  border-color: #b89b72;
+}
