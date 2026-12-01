@@ -1,11 +1,10 @@
-
-import { useState } from 'react';
-import axios from 'axios';
-import { useNavigate, Link } from 'react-router-dom';
+import { useState } from "react";
+import axios from "axios";
+import { useNavigate, Link } from "react-router-dom";
 
 const Login = () => {
-  const [formData, setFormData] = useState({ email: '', password: '' });
-  const [error, setError] = useState('');
+  const [formData, setFormData] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -15,12 +14,15 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', formData);
-      localStorage.setItem('token', res.data.token);
-      localStorage.setItem('user', JSON.stringify(res.data));
-      navigate('/profile');
+      const res = await axios.post(
+        "http://localhost:5000/api/auth/login",
+        formData,
+      );
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data));
+      navigate("/profile");
     } catch (err) {
-      setError(err.response?.data?.message || 'Invalid credentials');
+      setError(err.response?.data?.message || "Invalid credentials");
     }
   };
 
@@ -30,7 +32,6 @@ const Login = () => {
         <div className="col-md-6 col-lg-5">
           <div className="card shadow-sm">
             <div className="card-body p-4">
-
               <h2 className="text-center mb-4">Login</h2>
 
               {error && <div className="alert alert-danger">{error}</div>}
@@ -63,19 +64,22 @@ const Login = () => {
                 <button
                   type="submit"
                   className="btn text-white w-100 mt-3"
-                  style={{ backgroundColor: '#b89b72' }}
+                  style={{ backgroundColor: "#b89b72" }}
                 >
                   Login
                 </button>
               </form>
 
               <div className="text-center mt-4">
-                <span className="text-muted">Don't have an account? </span>
-                <Link to="/register" className="text-decoration-none" style={{ color: '#98784f' }}>
+                <p className="text-muted mb-2">Don't have an account?</p>
+                <Link
+                  to="/register"
+                  className="btn w-100"
+                  style={{ color: "#98784f", borderColor: "#98784f" }}
+                >
                   Register
                 </Link>
               </div>
-
             </div>
           </div>
         </div>
