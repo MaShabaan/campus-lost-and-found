@@ -1,4 +1,5 @@
 const dns = require('dns');
+const path = require('path');
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 const express = require('express');
@@ -10,11 +11,14 @@ const app = express();
 
 app.use(express.json());
 app.use(cors());
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 const authRoutes = require('./routes/authRoutes');
 const itemRoutes = require('./routes/itemRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
 app.use('/api/auth', authRoutes);
 app.use('/api/items', itemRoutes);
+app.use('/api/reviews', reviewRoutes);
 
 app.get('/', (req, res) => {
   res.send('Campus Lost & Found API is running...');
