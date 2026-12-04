@@ -1,7 +1,7 @@
-
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+import "./Register.css";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -11,10 +11,14 @@ const Register = () => {
   });
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -34,6 +38,8 @@ const Register = () => {
       return;
     }
 
+    setLoading(true);
+
     try {
       const res = await axios.post(
         "http://localhost:5000/api/auth/register",
@@ -42,82 +48,129 @@ const Register = () => {
 
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data));
+
       navigate("/profile");
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong");
+      setError(
+        err.response?.data?.message || "Something went wrong"
+      );
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="container mt-5">
-      <div className="row justify-content-center">
-        <div className="col-md-6 col-lg-5">
-          <div className="card shadow-sm">
-            <div className="card-body p-4">
-              <h2 className="text-center mb-4">Register</h2>
+    <div className="register-page">
 
-              {error && <div className="alert alert-danger">{error}</div>}
+      <div className="register-welcome">
+        <Link to="/" className="register-brand">
+          Campus <span>Lost & Found</span>
+        </Link>
 
-              <form onSubmit={handleSubmit}>
-                <div className="mb-3">
-                  <label className="form-label">Name</label>
-                  <input
-                    type="text"
-                    name="name"
-                    className="form-control"
-                    placeholder="Enter your name"
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
+        <div className="register-welcome-content">
+          <div className="register-icon">🤝</div>
 
-                <div className="mb-3">
-                  <label className="form-label">Email address</label>
-                  <input
-                    type="email"
-                    name="email"
-                    className="form-control"
-                    placeholder="Enter your email"
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
+          <h1>Join Our Community!</h1>
 
-                <div className="mb-3">
-                  <label className="form-label">Password</label>
-                  <input
-                    type="password"
-                    name="password"
-                    className="form-control"
-                    placeholder="Enter password"
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
+          <p>
+            Become part of a helpful campus community.
+            Create your account and help reconnect lost
+            belongings with their owners.
+          </p>
 
-                <button
-                  type="submit"
-                  className="btn text-white w-100 mt-3"
-                  style={{ backgroundColor: "#b89b72" }}
-                >
-                  Register
-                </button>
-              </form>
-
-              <div className="text-center mt-4">
-                <span className="text-muted">Already registered? </span>
-                <Link
-                  to="/login"
-                  className="text-decoration-none"
-                  style={{ color: "#98784f" }}
-                >
-                  Login
-                </Link>
-              </div>
-            </div>
+          <div className="register-highlight">
+            Together, we make a difference.
           </div>
         </div>
+
+        <span className="register-footer">
+          © 2026 Campus Lost & Found
+        </span>
       </div>
+
+      <div className="register-form-section">
+        <div className="register-box">
+
+          <div className="register-heading">
+            <span className="register-small-title">
+              GET STARTED
+            </span>
+
+            <h2>Create Account</h2>
+
+            <p>Fill in your details to join us.</p>
+          </div>
+
+          {error && (
+            <div className="register-error">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit}>
+
+            <div className="register-field">
+              <label>Full Name</label>
+
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="register-field">
+              <label>Email Address</label>
+
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="register-field">
+              <label>Password</label>
+
+              <input
+                type="password"
+                name="password"
+                placeholder="At least 6 characters"
+                value={formData.password}
+                onChange={handleChange}
+                minLength={6}
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="register-submit"
+              disabled={loading}
+            >
+              {loading ? "Creating Account..." : "Create Account"}
+            </button>
+
+          </form>
+
+          <div className="register-login">
+            <p>Already have an account?</p>
+            <Link to="/login">Sign In</Link>
+          </div>
+
+          <Link to="/" className="register-home-link">
+            ← Back to Home
+          </Link>
+
+        </div>
+      </div>
+
     </div>
   );
 };

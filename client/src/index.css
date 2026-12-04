@@ -1,28 +1,83 @@
+/* ===== Campus Lost & Found - Global Design ===== */
+
+:root {
+  --navy: #172b4d;
+  --navy-light: #263f66;
+  --gold: #c5a477;
+  --gold-dark: #98784f;
+  --background: #f5f6f9;
+  --white: #ffffff;
+  --text: #263247;
+  --muted: #788397;
+  --border: #e5e8ef;
+  --shadow: 0 15px 45px rgba(23, 43, 77, 0.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #f8f9fa;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
 }
 
-.auth-form {
-  max-width: 400px;
-  margin: 50px auto;
-  padding: 20px;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
-.form-control:focus,
-.form-select:focus,
-.form-check-input:focus,
-.btn:focus,
-.btn:active:focus {
-  border-color: #b89b72 !important;
-  box-shadow: none !important;
-  outline: none !important;
+button {
+  cursor: pointer;
 }
 
-.form-check-input:checked {
-  background-color: #6a512d;
-  border-color: #b89b72;
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--navy);
+  line-height: 1.25;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--white);
+}
+
+/* Consistent focus for keyboard navigation */
+input:focus-visible,
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(197, 164, 119, 0.45);
+  outline-offset: 3px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
 }
