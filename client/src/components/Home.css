@@ -17,6 +17,7 @@
   color: white;
   font-size: 22px;
   font-weight: 700;
+  text-decoration: none;
 }
 
 .home-logo span {
@@ -32,6 +33,12 @@
 .home-nav-links a {
   color: white;
   font-weight: 500;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.home-nav-links a:hover {
+  color: #c5a477;
 }
 
 .home-nav-links .nav-register {
@@ -46,6 +53,8 @@
   background: #c5a477;
   color: white;
 }
+
+/* Hero Section */
 
 .hero-section {
   min-height: 540px;
@@ -100,6 +109,7 @@
   border-radius: 8px;
   font-weight: 600;
   text-align: center;
+  text-decoration: none;
   transition: 0.2s;
 }
 
@@ -133,6 +143,8 @@
   font-weight: bold;
   margin-right: 7px;
 }
+
+/* Hero Icon */
 
 .hero-icon {
   position: relative;
@@ -189,6 +201,8 @@
 .hero-small-card span {
   margin-right: 5px;
 }
+
+/* Features Section */
 
 .features-section {
   padding: 75px 8%;
@@ -257,6 +271,21 @@
   line-height: 1.8;
 }
 
+.feature-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: #98784f;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.feature-link:hover {
+  color: #172b4d;
+}
+
+/* Call To Action */
+
 .home-cta {
   margin: 20px 8% 65px;
   padding: 55px 20px;
@@ -274,6 +303,8 @@
   color: #d0d7e2;
   margin: 12px 0 25px;
 }
+
+/* Footer */
 
 .home-footer {
   padding: 35px 20px;
@@ -298,6 +329,8 @@
   font-size: 12px;
 }
 
+/* Responsive Design */
+
 @media (max-width: 800px) {
   .hero-section {
     flex-direction: column;
@@ -316,6 +349,21 @@
   .features-grid {
     grid-template-columns: 1fr;
     max-width: 480px;
+  }
+}
+
+@media (max-width: 650px) {
+  .home-navbar {
+    height: auto;
+    min-height: 78px;
+    padding: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .home-nav-links {
+    flex-wrap: wrap;
+    gap: 14px;
   }
 }
 

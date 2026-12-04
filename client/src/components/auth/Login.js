@@ -34,7 +34,7 @@ const Login = () => {
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data));
 
-      navigate("/profile");
+      navigate("/home");
     } catch (err) {
       setError(
         err.response?.data?.message || "Invalid credentials"
