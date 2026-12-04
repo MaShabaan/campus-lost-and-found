@@ -1,22 +1,23 @@
+import React, { useState, useEffect, useCallback } from "react";
+import axios from "axios";
+import "./Reviews.css";
 
-import React, { useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
-
-const API_URL = 'http://localhost:5000/api/reviews';
+const API_URL = "http://localhost:5000/api/reviews";
 
 function Reviews() {
     const [reviews, setReviews] = useState([]);
     const [rating, setRating] = useState(0);
-    const [comment, setComment] = useState('');
-    const [error, setError] = useState('');
+    const [comment, setComment] = useState("");
+    const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
+    const [submitting, setSubmitting] = useState(false);
 
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem("token");
 
     let currentUser = null;
 
     try {
-        currentUser = JSON.parse(localStorage.getItem('user'));
+        currentUser = JSON.parse(localStorage.getItem("user"));
     } catch {
         currentUser = null;
     }
@@ -24,9 +25,10 @@ function Reviews() {
     const fetchReviews = useCallback(async () => {
         try {
             const res = await axios.get(API_URL);
-            setReviews(res.data.data);
+            setReviews(res.data.data || []);
+            setError("");
         } catch (err) {
-            setError('Could not load reviews. Please try again.');
+            setError("Could not load reviews. Please try again.");
             console.error(err);
         } finally {
             setLoading(false);
@@ -39,17 +41,24 @@ function Reviews() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setError('');
+        setError("");
 
         if (!token) {
-            setError('Please login to submit a review.');
+            setError("Please login to submit a review.");
             return;
         }
+
+        if (rating === 0 || !comment.trim()) {
+            setError("Please choose a rating and write your comment.");
+            return;
+        }
+
+        setSubmitting(true);
 
         try {
             await axios.post(
                 API_URL,
-                { rating, comment },
+                { rating, comment: comment.trim() },
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -58,18 +67,19 @@ function Reviews() {
             );
 
             setRating(0);
-            setComment('');
+            setComment("");
             await fetchReviews();
-
         } catch (err) {
             setError(
-                err.response?.data?.message || 'Could not submit review.'
+                err.response?.data?.message || "Could not submit review."
             );
+        } finally {
+            setSubmitting(false);
         }
     };
 
     const deleteReview = async (id) => {
-        if (!window.confirm('Are you sure you want to delete this review?')) {
+        if (!window.confirm("Are you sure you want to delete this review?")) {
             return;
         }
 
@@ -81,10 +91,9 @@ function Reviews() {
             });
 
             await fetchReviews();
-
         } catch (err) {
             setError(
-                err.response?.data?.message || 'Could not delete review.'
+                err.response?.data?.message || "Could not delete review."
             );
         }
     };
@@ -94,7 +103,7 @@ function Reviews() {
             reviews.reduce((sum, review) => sum + review.rating, 0) /
             reviews.length
         ).toFixed(1)
-        : '0.0';
+        : "0.0";
 
     const getPercentage = (star) => {
         if (reviews.length === 0) return 0;
@@ -105,204 +114,273 @@ function Reviews() {
         ) * 100;
     };
 
-    const mainColor = '#b89b72';
-    const darkColor = '#98784f';
+    const renderStars = (value) => (
+        <>
+            {"★".repeat(value)}
+            {"☆".repeat(5 - value)}
+        </>
+    );
 
     return (
-        <div className="container mt-5 mb-5">
-            <h2 className="mb-4 fw-bold" style={{ color: darkColor }}>
-                Reviews & Feedback
-            </h2>
-
-            <hr />
-
-            {error && (
-                <div className="alert alert-danger">
-                    {error}
-                </div>
-            )}
-
-            <div className="row mt-4">
-                <div className="col-lg-8">
-
-                    <h4 className="mb-4" style={{ color: darkColor }}>
-                        {reviews.length} Reviews
-                    </h4>
-
-                    <div className="card border-0 shadow-sm p-4 mb-4">
-                        <h5 className="mb-3" style={{ color: darkColor }}>
-                            Share Your Experience
-                        </h5>
-
-                        {token ? (
-                            <form onSubmit={handleSubmit}>
-                                <label className="mb-2">
-                                    Your Rating
-                                </label>
-
-                                <div className="mb-3">
-                                    {[1, 2, 3, 4, 5].map((star) => (
-                                        <span
-                                            key={star}
-                                            onClick={() => setRating(star)}
-                                            style={{
-                                                fontSize: '30px',
-                                                cursor: 'pointer',
-                                                color: star <= rating
-                                                    ? '#b79f50'
-                                                    : '#ddd',
-                                                marginRight: '5px'
-                                            }}
-                                        >
-                                            ★
-                                        </span>
-                                    ))}
-                                </div>
-
-                                <textarea
-                                    className="form-control mb-3"
-                                    rows="3"
-                                    placeholder="Write your experience..."
-                                    value={comment}
-                                    onChange={(e) => setComment(e.target.value)}
-                                    required
-                                />
-
-                                <button
-                                    type="submit"
-                                    className="btn text-white"
-                                    style={{ backgroundColor: mainColor }}
-                                    disabled={rating === 0 || !comment.trim()}
-                                >
-                                    Submit Review
-                                </button>
-                            </form>
-                        ) : (
-                            <p className="text-muted mb-0">
-                                Please login to share your experience.
-                            </p>
-                        )}
+        <div className="reviews-page">
+            <header className="reviews-header">
+                <div className="reviews-header-content">
+                    <div>
+                        <p className="reviews-eyebrow">CAMPUS LOST & FOUND</p>
+                        <h1>Reviews & Feedback</h1>
+                        <p className="reviews-header-description">
+                            Your feedback helps us build a better campus community.
+                        </p>
                     </div>
 
-                    <h4 className="mb-3" style={{ color: darkColor }}>
-                        Customer Reviews
-                    </h4>
-
-                    {loading ? (
-                        <p>Loading reviews...</p>
-                    ) : reviews.length === 0 ? (
-                        <p className="text-muted">
-                            No reviews yet. Be the first to share your experience!
-                        </p>
-                    ) : (
-                        reviews.map((review) => {
-                            const reviewUser = review.user;
-                            const isOwner =
-                                currentUser &&
-                                reviewUser &&
-                                (reviewUser._id || reviewUser).toString() ===
-                                currentUser._id;
-
-                            return (
-                                <div
-                                    key={review._id}
-                                    className="card border-0 shadow-sm p-3 mb-3"
-                                >
-                                    <div className="d-flex justify-content-between">
-                                        <h5 style={{ color: darkColor }}>
-                                            {reviewUser?.name || 'User'}
-                                        </h5>
-
-                                        {token && isOwner && (
-                                            <button
-                                                className="btn btn-sm btn-outline-danger"
-                                                onClick={() => deleteReview(review._id)}
-                                            >
-                                                Delete
-                                            </button>
-                                        )}
-                                    </div>
-
-                                    <div style={{
-                                        color: '#b79f50',
-                                        fontSize: '20px'
-                                    }}>
-                                        {'★'.repeat(review.rating)}
-                                        {'☆'.repeat(5 - review.rating)}
-                                    </div>
-
-                                    <p className="mt-2 mb-2">
-                                        {review.comment}
-                                    </p>
-
-                                    <small className="text-muted">
-                                        {review.createdAt
-                                            ? new Date(review.createdAt).toLocaleDateString()
-                                            : ''}
-                                    </small>
-                                </div>
-                            );
-                        })
-                    )}
+                    <a href="/" className="reviews-home-link">
+                        Back to Home
+                    </a>
                 </div>
+            </header>
 
-                <div className="col-lg-4">
-                    <div
-                        className="card border-0 shadow-sm p-4"
-                        style={{ backgroundColor: '#faf8f5' }}
-                    >
-                        <h5 className="fw-bold mb-3" style={{ color: darkColor }}>
-                            Overall Rating
-                        </h5>
+            <main className="reviews-main">
+                {error && (
+                    <div className="reviews-error" role="alert">
+                        {error}
+                        <button
+                            type="button"
+                            onClick={() => setError("")}
+                            aria-label="Close error"
+                        >
+                            ×
+                        </button>
+                    </div>
+                )}
 
-                        <h1 className="fw-bold" style={{ color: darkColor }}>
-                            {averageRating}
-                        </h1>
+                <div className="reviews-layout">
+                    <section className="reviews-list-section">
+                        <div className="reviews-section-heading">
+                            <div>
+                                <span className="reviews-section-label">
+                                    COMMUNITY VOICES
+                                </span>
+                                <h2>Customer Reviews</h2>
+                            </div>
 
-                        <div style={{
-                            color: '#b79f50',
-                            fontSize: '25px'
-                        }}>
-                            {'★'.repeat(Math.round(Number(averageRating)))}
-                            {'☆'.repeat(5 - Math.round(Number(averageRating)))}
+                            <span className="reviews-count">
+                                {reviews.length} {reviews.length === 1 ? "Review" : "Reviews"}
+                            </span>
                         </div>
 
-                        <p className="text-muted mt-2">
-                            Based on {reviews.length} reviews
-                        </p>
-
-                        <hr />
-
-                        {[5, 4, 3, 2, 1].map((star) => (
-                            <div
-                                key={star}
-                                className="d-flex align-items-center mb-3 gap-2"
-                            >
-                                <span style={{ color: '#b79f50' }}>
-                                    {star} ★
-                                </span>
-
-                                <div
-                                    className="progress flex-grow-1"
-                                    style={{ height: '9px' }}
-                                >
-                                    <div
-                                        className="progress-bar"
-                                        style={{
-                                            width: `${getPercentage(star)}%`,
-                                            backgroundColor: mainColor
-                                        }}
-                                    />
+                        <div className="review-form-card">
+                            <div className="review-form-heading">
+                                <div className="review-form-icon">✦</div>
+                                <div>
+                                    <h3>Share Your Experience</h3>
+                                    <p>Your opinion makes a difference.</p>
                                 </div>
-
-                                <small className="text-muted">
-                                    {Math.round(getPercentage(star))}%
-                                </small>
                             </div>
-                        ))}
-                    </div>
+
+                            {token ? (
+                                <form onSubmit={handleSubmit}>
+                                    <label className="review-input-label">
+                                        Your Rating
+                                    </label>
+
+                                    <div className="rating-picker" aria-label="Choose your rating">
+                                        {[1, 2, 3, 4, 5].map((star) => (
+                                            <button
+                                                key={star}
+                                                type="button"
+                                                className={
+                                                    star <= rating
+                                                        ? "rating-star selected"
+                                                        : "rating-star"
+                                                }
+                                                onClick={() => setRating(star)}
+                                                aria-label={`${star} ${star === 1 ? "star" : "stars"}`}
+                                                aria-pressed={rating === star}
+                                            >
+                                                ★
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    <label
+                                        className="review-input-label"
+                                        htmlFor="review-comment"
+                                    >
+                                        Your Comment
+                                    </label>
+
+                                    <textarea
+                                        id="review-comment"
+                                        className="review-textarea"
+                                        rows="4"
+                                        placeholder="Tell us about your experience..."
+                                        value={comment}
+                                        onChange={(e) => setComment(e.target.value)}
+                                        required
+                                    />
+
+                                    <button
+                                        type="submit"
+                                        className="review-submit-button"
+                                        disabled={rating === 0 || !comment.trim() || submitting}
+                                    >
+                                        {submitting ? "Submitting..." : "Submit Review"}
+                                        {!submitting && <span>→</span>}
+                                    </button>
+                                </form>
+                            ) : (
+                                <div className="review-login-message">
+                                    <p>Please login to share your experience.</p>
+                                    <a href="/login">Login to continue</a>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="reviews-list-heading">
+                            <h3>What People Say</h3>
+                            <span>Real feedback from our community</span>
+                        </div>
+
+                        {loading ? (
+                            <div className="reviews-state">
+                                <div className="reviews-spinner"></div>
+                                <p>Loading reviews...</p>
+                            </div>
+                        ) : reviews.length === 0 ? (
+                            <div className="reviews-state reviews-empty">
+                                <div className="reviews-empty-icon">☆</div>
+                                <h3>No reviews yet</h3>
+                                <p>Be the first to share your experience!</p>
+                            </div>
+                        ) : (
+                            <div className="reviews-cards">
+                                {reviews.map((review) => {
+                                    const reviewUser = review.user;
+
+                                    const reviewUserId =
+                                        reviewUser && typeof reviewUser === "object"
+                                            ? reviewUser._id
+                                            : reviewUser;
+
+                                    const isOwner =
+                                        currentUser?._id &&
+                                        reviewUserId &&
+                                        reviewUserId.toString() === currentUser._id.toString();
+
+                                    return (
+                                        <article
+                                            key={review._id}
+                                            className="review-card"
+                                        >
+                                            <div className="review-card-top">
+                                                <div className="review-user">
+                                                    <div className="review-avatar">
+                                                        {(reviewUser?.name || "U")
+                                                            .charAt(0)
+                                                            .toUpperCase()}
+                                                    </div>
+
+                                                    <div>
+                                                        <h4>
+                                                            {reviewUser?.name || "User"}
+                                                        </h4>
+                                                        <span className="review-date">
+                                                            {review.createdAt
+                                                                ? new Date(review.createdAt).toLocaleDateString()
+                                                                : ""}
+                                                        </span>
+                                                    </div>
+                                                </div>
+
+                                                {token && isOwner && (
+                                                    <button
+                                                        type="button"
+                                                        className="review-delete-button"
+                                                        onClick={() => deleteReview(review._id)}
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                )}
+                                            </div>
+
+                                            <div className="review-card-stars">
+                                                {renderStars(review.rating)}
+                                            </div>
+
+                                            <p className="review-comment">
+                                                {review.comment}
+                                            </p>
+                                        </article>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </section>
+
+                    <aside className="reviews-sidebar">
+                        <div className="rating-summary-card">
+                            <span className="reviews-section-label">
+                                OUR COMMUNITY
+                            </span>
+
+                            <h3>Overall Rating</h3>
+
+                            <div className="rating-average">
+                                {averageRating}
+                                <span>/ 5</span>
+                            </div>
+
+                            <div className="rating-summary-stars">
+                                {renderStars(Math.round(Number(averageRating)))}
+                            </div>
+
+                            <p className="rating-total">
+                                Based on {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+                            </p>
+
+                            <div className="rating-divider"></div>
+
+                            <h4 className="rating-breakdown-title">
+                                Rating Breakdown
+                            </h4>
+
+                            {[5, 4, 3, 2, 1].map((star) => (
+                                <div className="rating-breakdown-row" key={star}>
+                                    <span className="rating-breakdown-star">
+                                        {star} ★
+                                    </span>
+
+                                    <div className="rating-progress">
+                                        <div
+                                            className="rating-progress-fill"
+                                            style={{
+                                                width: `${getPercentage(star)}%`
+                                            }}
+                                        ></div>
+                                    </div>
+
+                                    <span className="rating-percentage">
+                                        {Math.round(getPercentage(star))}%
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="reviews-note-card">
+                            <span>✦</span>
+                            <h4>Thank You!</h4>
+                            <p>
+                                Every review helps us improve the Lost & Found
+                                experience for everyone on campus.
+                            </p>
+                        </div>
+                    </aside>
                 </div>
-            </div>
+            </main>
+
+            <footer className="reviews-footer">
+                <p>© 2026 Campus Lost & Found. All rights reserved.</p>
+            </footer>
         </div>
     );
 }
