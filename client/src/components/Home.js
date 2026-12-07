@@ -5,25 +5,6 @@ import "./Home.css";
 function Home() {
   return (
     <div className="home-page">
-
-      <nav className="home-navbar">
-        <Link to="/" className="home-logo">
-          Campus <span>Lost & Found</span>
-        </Link>
-
-        <div className="home-nav-links">
-          <Link to="/items">Items List</Link>
-
-          <Link to="/create-item">Create Item</Link>
-
-          <Link to="/login">Login</Link>
-
-          <Link to="/register" className="nav-register">
-            Register
-          </Link>
-        </div>
-      </nav>
-
       <main>
         <section className="hero-section">
           <div className="hero-content">
@@ -46,7 +27,7 @@ function Home() {
                 Browse Items
               </Link>
 
-              <Link to="/create-item" className="hero-btn secondary-btn">
+              <Link to="/report" className="hero-btn secondary-btn">
                 Report an Item
               </Link>
             </div>
@@ -83,7 +64,6 @@ function Home() {
           </p>
 
           <div className="features-grid">
-
             <div className="feature-card">
               <div className="feature-icon">📢</div>
               <span className="feature-number">01</span>
@@ -95,8 +75,8 @@ function Home() {
                 or found on campus.
               </p>
 
-              <Link to="/create-item" className="feature-link">
-                Create Item →
+              <Link to="/report" className="feature-link">
+                Report Item →
               </Link>
             </div>
 
@@ -111,8 +91,8 @@ function Home() {
                 you are looking for.
               </p>
 
-              <Link to="/items" className="feature-link">
-                Browse Items →
+              <Link to="/search" className="feature-link">
+                Search Items →
               </Link>
             </div>
 
@@ -127,7 +107,6 @@ function Home() {
                 and support your campus community.
               </p>
             </div>
-
           </div>
         </section>
 
@@ -153,7 +132,6 @@ function Home() {
 
         <span>© 2026 Campus Lost & Found</span>
       </footer>
-
     </div>
   );
 }

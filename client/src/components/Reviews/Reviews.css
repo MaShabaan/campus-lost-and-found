@@ -1,12 +1,12 @@
 
 .reviews-page {
     min-height: 100vh;
-    background: #f5f6f9;
+    background: #f7f9f8;
     color: #263247;
 }
 
 .reviews-header {
-    background: linear-gradient(120deg, #172b4d, #263f66);
+    background: linear-gradient(120deg, #173c2d, #176b45);
     padding: 48px 7%;
     color: #fff;
 }
@@ -22,7 +22,7 @@
 
 .reviews-eyebrow,
 .reviews-section-label {
-    color: #c5a477;
+    color: #176b45;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -36,7 +36,7 @@
 }
 
 .reviews-header-description {
-    color: #d8dfeb;
+    color: #d8e9df;
     margin: 0;
 }
 
@@ -51,8 +51,8 @@
 }
 
 .reviews-home-link:hover {
-    background: #c5a477;
-    border-color: #c5a477;
+    background: #176b45;
+    border-color: #176b45;
     color: #fff;
 }
 
@@ -83,8 +83,8 @@
 }
 
 .reviews-count {
-    background: #eee8df;
-    color: #98784f;
+    background: #e8f2ec;
+    color: #176b45;
     padding: 7px 13px;
     border-radius: 20px;
     font-size: 13px;
@@ -96,9 +96,9 @@
 .rating-summary-card,
 .reviews-note-card {
     background: #fff;
-    border: 1px solid #e8eaf0;
+    border: 1px solid #e5ebe7;
     border-radius: 14px;
-    box-shadow: 0 8px 25px rgba(23, 43, 77, 0.06);
+    box-shadow: 0 8px 25px rgba(23, 60, 45, 0.06);
 }
 
 .review-form-card {
@@ -118,8 +118,8 @@
     height: 44px;
     display: grid;
     place-items: center;
-    background: #f4eee5;
-    color: #98784f;
+    background: #e8f2ec;
+    color: #176b45;
     border-radius: 12px;
     font-size: 23px;
 }
@@ -164,7 +164,7 @@
 }
 
 .rating-star.selected {
-    color: #c5a477;
+    color: #176b45;
 }
 
 .review-textarea {
@@ -183,8 +183,8 @@
 }
 
 .review-textarea:focus {
-    border-color: #c5a477;
-    box-shadow: 0 0 0 3px rgba(197, 164, 119, 0.15);
+    border-color: #176b45;
+    box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.12);
 }
 
 .review-textarea::placeholder {
@@ -199,14 +199,14 @@
     padding: 12px 22px;
     border: none;
     border-radius: 8px;
-    background: #98784f;
+    background: #176b45;
     color: #fff;
     font-weight: 650;
     transition: background 0.2s, transform 0.2s;
 }
 
 .review-submit-button:hover:not(:disabled) {
-    background: #80613c;
+    background: #105437;
     transform: translateY(-2px);
 }
 
@@ -221,7 +221,7 @@
 
 .review-login-message {
     padding: 17px;
-    background: #f8f6f2;
+    background: #f0f6f2;
     border-radius: 9px;
 }
 
@@ -231,7 +231,7 @@
 }
 
 .review-login-message a {
-    color: #98784f;
+    color: #176b45;
     font-weight: 700;
 }
 
@@ -267,7 +267,7 @@
 
 .review-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(23, 43, 77, 0.09);
+    box-shadow: 0 12px 28px rgba(23, 60, 45, 0.09);
 }
 
 .review-card-top,
@@ -292,8 +292,8 @@
     place-items: center;
     flex-shrink: 0;
     border-radius: 50%;
-    background: #eee8df;
-    color: #98784f;
+    background: #e8f2ec;
+    color: #176b45;
     font-size: 18px;
     font-weight: 700;
 }
@@ -309,7 +309,7 @@
 }
 
 .review-card-stars {
-    color: #c5a477;
+    color: #176b45;
     font-size: 19px;
     letter-spacing: 2px;
     margin-top: 15px;
@@ -343,13 +343,13 @@
     padding: 45px 20px;
     text-align: center;
     background: #fff;
-    border: 1px solid #e8eaf0;
+    border: 1px solid #e5ebe7;
     border-radius: 14px;
     color: #8791a1;
 }
 
 .reviews-empty-icon {
-    color: #c5a477;
+    color: #176b45;
     font-size: 42px;
     margin-bottom: 8px;
 }
@@ -367,8 +367,8 @@
     width: 30px;
     height: 30px;
     margin: 0 auto 12px;
-    border: 3px solid #eee8df;
-    border-top-color: #98784f;
+    border: 3px solid #e8f2ec;
+    border-top-color: #176b45;
     border-radius: 50%;
     animation: reviews-spin 0.8s linear infinite;
 }
@@ -395,7 +395,7 @@
 }
 
 .rating-average {
-    color: #98784f;
+    color: #176b45;
     font-size: 48px;
     font-weight: 750;
     line-height: 1.2;
@@ -408,7 +408,7 @@
 }
 
 .rating-summary-stars {
-    color: #c5a477;
+    color: #176b45;
     font-size: 23px;
     letter-spacing: 2px;
     margin-top: 7px;
@@ -441,7 +441,7 @@
 }
 
 .rating-breakdown-star {
-    color: #98784f;
+    color: #176b45;
     font-size: 13px;
     font-weight: 650;
 }
@@ -455,7 +455,7 @@
 
 .rating-progress-fill {
     height: 100%;
-    background: #c5a477;
+    background: #176b45;
     border-radius: 20px;
     transition: width 0.3s ease;
 }
@@ -468,12 +468,12 @@
 
 .reviews-note-card {
     padding: 23px;
-    background: #faf8f5;
+    background: #f0f6f2;
 }
 
 .reviews-note-card > span {
     display: inline-block;
-    color: #c5a477;
+    color: #176b45;
     font-size: 25px;
     margin-bottom: 7px;
 }
@@ -514,8 +514,8 @@
 
 .reviews-footer {
     padding: 22px;
-    background: #172b4d;
-    color: #d8dfeb;
+    background: #173c2d;
+    color: #d8e9df;
     text-align: center;
     font-size: 12px;
 }

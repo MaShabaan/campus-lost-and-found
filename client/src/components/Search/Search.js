@@ -1,6 +1,9 @@
+
 import { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import "./Search.css";
+
 
 const Search = () => {
   const [title, setTitle] = useState("");
@@ -11,6 +14,17 @@ const Search = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [searched, setSearched] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [updatingId, setUpdatingId] = useState(null);
+  const navigate = useNavigate();
+
+  let currentUser = null;
+
+  try {
+    currentUser = JSON.parse(localStorage.getItem("user"));
+  } catch {
+    currentUser = null;
+  }
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -48,20 +62,81 @@ const Search = () => {
     setItems([]);
     setError("");
     setSearched(false);
+    setSelectedItem(null);
+  };
+
+  const handleMarkReturned = async (itemId) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      setError("Please login first.");
+      return;
+    }
+
+    try {
+      setUpdatingId(itemId);
+
+      await axios.put(
+        `http://localhost:5000/api/items/${itemId}`,
+        { status: "Returned" },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setItems((previousItems) =>
+        previousItems.map((item) =>
+          item._id === itemId
+            ? { ...item, status: "Returned" }
+            : item
+        )
+      );
+
+      if (selectedItem?._id === itemId) {
+        setSelectedItem((previousItem) => ({
+          ...previousItem,
+          status: "Returned",
+        }));
+      }
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        "Unable to update item status. Please try again."
+      );
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const formatDate = (date) => {
+    if (!date) return "Date unavailable";
+
+    return new Date(date).toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
+
+  const isItemOwner = (item) => {
+    const itemUserId =
+      typeof item.user === "object" ? item.user?._id : item.user;
+
+    const currentUserId = currentUser?._id || currentUser?.id;
+
+    return (
+      itemUserId &&
+      currentUserId &&
+      String(itemUserId) === String(currentUserId)
+    );
   };
 
   return (
     <div className="search-page">
-      <header className="search-header">
-        <a href="/" className="search-brand">
-          Campus <span>Lost & Found</span>
-        </a>
-
-        <a href="/profile" className="search-back">
-          My Profile
-        </a>
-      </header>
-
       <main className="search-main">
         <section className="search-intro">
           <span className="search-eyebrow">CAMPUS COMMUNITY</span>
@@ -105,7 +180,7 @@ const Search = () => {
                   "Keys",
                   "Wallets",
                   "Clothing",
-                  "Other"
+                  "Other",
                 ].map((item) => (
                   <option key={item} value={item}>
                     {item}
@@ -221,6 +296,35 @@ const Search = () => {
                     <p>
                       <strong>Status:</strong> {item.status}
                     </p>
+                    <p>
+                      <strong>Date & Time:</strong>{" "}
+                      {formatDate(item.createdAt)}
+                    </p>
+                  </div>
+
+                  <div className="search-card-buttons">
+                  <button
+  type="button"
+  onClick={() => navigate(`/items/${item._id}`)}
+    className="view-details-btn"
+>
+  View Details
+</button>
+
+                   {isItemOwner(item) && (
+  <button
+    type="button"
+    className="returned-btn"
+    onClick={() => handleMarkReturned(item._id)}
+    disabled={item.status === "Returned" || updatingId === item._id}
+  >
+    {updatingId === item._id
+      ? "Updating..."
+      : item.status === "Returned"
+      ? "Returned"
+      : "Mark as Returned"}
+  </button>
+)}
                   </div>
                 </div>
               </article>
@@ -228,6 +332,76 @@ const Search = () => {
           </div>
         </section>
       </main>
+
+      {selectedItem && (
+        <div
+          className="details-overlay"
+          onClick={() => setSelectedItem(null)}
+        >
+          <div
+            className="details-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="details-close"
+              onClick={() => setSelectedItem(null)}
+            >
+              &times;
+            </button>
+
+            <h2>{selectedItem.title}</h2>
+
+            {selectedItem.image &&
+            selectedItem.image !== "no-photo.jpg" ? (
+              <img
+                src={`http://localhost:5000/uploads/${selectedItem.image}`}
+                alt={selectedItem.title}
+                className="details-image"
+              />
+            ) : (
+              <div className="search-no-image">
+                No Image Available
+              </div>
+            )}
+
+            <p>
+              <strong>Description:</strong> {selectedItem.description}
+            </p>
+            <p>
+              <strong>Category:</strong> {selectedItem.category}
+            </p>
+            <p>
+              <strong>Type:</strong> {selectedItem.type}
+            </p>
+            <p>
+              <strong>Status:</strong> {selectedItem.status}
+            </p>
+            <p>
+              <strong>Date & Time:</strong>{" "}
+              {formatDate(selectedItem.createdAt)}
+            </p>
+            <p>
+              <strong>Reported by:</strong>{" "}
+              {selectedItem.user?.name || "Unknown"}
+            </p>
+
+            {selectedItem.status === "Active" &&
+              isItemOwner(selectedItem) && (
+                <button
+                  type="button"
+                  className="returned-btn details-return-btn"
+                  onClick={() => handleMarkReturned(selectedItem._id)}
+                  disabled={updatingId === selectedItem._id}
+                >
+                  {updatingId === selectedItem._id
+                    ? "Updating..."
+                    : "Mark as Returned"}
+                </button>
+              )}
+          </div>
+        </div>
+      )}
 
       <footer className="search-footer">
         Campus Lost & Found - Helping you find what matters.
@@ -237,3 +411,4 @@ const Search = () => {
 };
 
 export default Search;
+
