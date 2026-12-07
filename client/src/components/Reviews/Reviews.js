@@ -123,7 +123,7 @@ function Reviews() {
 
     return (
         <div className="reviews-page">
-            <header className="reviews-header">
+            {/* <header className="reviews-header">
                 <div className="reviews-header-content">
                     <div>
                         <p className="reviews-eyebrow">CAMPUS LOST & FOUND</p>
@@ -137,7 +137,7 @@ function Reviews() {
                         Back to Home
                     </a>
                 </div>
-            </header>
+            </header> */}
 
             <main className="reviews-main">
                 {error && (
@@ -160,7 +160,7 @@ function Reviews() {
                                 <span className="reviews-section-label">
                                     COMMUNITY VOICES
                                 </span>
-                                <h2>Customer Reviews</h2>
+                               <h2>Community Reviews</h2>
                             </div>
 
                             <span className="reviews-count">
@@ -173,14 +173,14 @@ function Reviews() {
                                 <div className="review-form-icon">✦</div>
                                 <div>
                                     <h3>Share Your Experience</h3>
-                                    <p>Your opinion makes a difference.</p>
+                                    <p>Help us improve the Lost & Found experience.</p>
                                 </div>
                             </div>
 
                             {token ? (
                                 <form onSubmit={handleSubmit}>
                                     <label className="review-input-label">
-                                        Your Rating
+                                        Rate Your Experience
                                     </label>
 
                                     <div className="rating-picker" aria-label="Choose your rating">

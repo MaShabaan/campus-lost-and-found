@@ -33,14 +33,7 @@ function Profile() {
 
   return (
     <div className="profile-page">
-      <header className="profile-header">
-        <Link to="/" className="profile-brand">
-          Campus <span>Lost & Found</span>
-        </Link>
-        <button className="profile-logout-top" onClick={handleLogout}>
-          Logout
-        </button>
-      </header>
+    
 
       <main className="profile-content">
         <section className="profile-card">
