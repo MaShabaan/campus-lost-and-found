@@ -47,15 +47,11 @@ function ReportItem() {
       setLoading(true);
       setMessage("");
 
-      const response = await axios.post(
-        `${process.env.REACT_APP_API_URL}/api/items`,
-        data,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      await axios.post(`${process.env.REACT_APP_API_URL}/api/items`, data, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setMessage("Your report has been submitted successfully!");
 
