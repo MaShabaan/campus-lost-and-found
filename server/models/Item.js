@@ -35,6 +35,12 @@ const itemSchema = new mongoose.Schema(
       enum: ['Active', 'Claimed', 'Returned'],
       default: 'Active',
     },
+    cart: [
+      {
+        type: mongoose.Schema.ObjectId,
+        ref: 'User',
+      },
+    ],
   },
   {
     timestamps: true,
