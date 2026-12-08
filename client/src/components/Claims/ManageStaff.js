@@ -3,7 +3,7 @@ import axios from "axios";
 import "./ManageStaff.css";
 import PasswordInput from "../PasswordInput";
 
-const API_URL = "http://localhost:5000";
+const API_URL = process.env.REACT_APP_API_URL;
 
 const getTokenConfig = () => ({
   headers: {

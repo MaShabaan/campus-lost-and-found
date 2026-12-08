@@ -50,7 +50,8 @@ Then start the API:
 npm start
 ```
 
-The server uses `http://localhost:5000`. You should see `Connected to MongoDB` and `Server running on port 5000`.
+The server uses `const API_URL = "httpprocess.env.REACT_APP_API_URL://localhost:5000";
+`. You should see `Connected to MongoDB` and `Server running on port 5000`.
 
 ## Run the frontend
 

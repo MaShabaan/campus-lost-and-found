@@ -48,7 +48,7 @@ function ReportItem() {
       setMessage("");
 
       const response = await axios.post(
-        "http://localhost:5000/api/items",
+        `${process.env.REACT_APP_API_URL}/api/items`,
         data,
         {
           headers: {
