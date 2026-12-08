@@ -1,18 +1,16 @@
-
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
-
   const token = localStorage.getItem("token");
 
   let user = null;
 
   try {
     user = JSON.parse(localStorage.getItem("user"));
-  } catch {
+  } catch (error) {
     user = null;
   }
 
@@ -24,20 +22,19 @@ function Navbar() {
 
   return (
     <nav className="home-navbar">
-      <Link to="/" className="home-logo">
-        <img src="/alaa.png" alt="Logo" />
+      <Link to={token ? "/home" : "/"} className="home-logo">
+        <img src="/alaa.png" alt="Campus Lost & Found" />
       </Link>
 
       <div className="home-nav-links">
-        <Link to="/" className={location.pathname === "/" ? "nav-active" : ""}>
+        <Link
+          to={token ? "/home" : "/"}
+          className={location.pathname === "/home" ? "nav-active" : ""}
+        >
           Home
         </Link>
 
-        <Link to="/search" className={location.pathname === "/search" ? "nav-active" : ""}>
-          Search
-        </Link>
-
-        {token ? (
+        {token && (
           <>
             <Link
               to="/report"
@@ -46,17 +43,48 @@ function Navbar() {
               Report Item
             </Link>
 
-            <Link to="/profile">Dashboard</Link>
+            {user?.role === "student" && (
+              <Link
+                to="/my-claims"
+                className={location.pathname === "/my-claims" ? "nav-active" : ""}
+              >
+                Claim Status
+              </Link>
+            )}
+
+            {user?.role === "staff" && (
+              <Link
+                to="/staff/claims"
+                className={location.pathname === "/staff/claims" ? "nav-active" : ""}
+              >
+                Manage Claims
+              </Link>
+            )}
+
+            {user?.role === "staff" && user?.canManageStaff === true && (
+              <Link
+                to="/staff/manage"
+                className={location.pathname === "/staff/manage" ? "nav-active" : ""}
+              >
+                Manage Staff
+              </Link>
+            )}
+
+            <Link
+              to="/profile"
+              className={location.pathname === "/profile" ? "nav-active" : ""}
+            >
+              Profile
+            </Link>
 
             <button onClick={handleLogout} className="nav-logout">
               Logout
             </button>
 
-            <span className="nav-user">
-              {user?.name || "User"}
-            </span>
           </>
-        ) : (
+        )}
+
+        {!token && (
           <>
             <Link to="/login">Login</Link>
             <Link to="/register" className="nav-register">

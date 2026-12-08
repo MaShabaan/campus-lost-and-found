@@ -1,7 +1,9 @@
+
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 import "./Register.css";
+import PasswordInput from "../PasswordInput";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -138,14 +140,14 @@ const Register = () => {
             <div className="register-field">
               <label>Password</label>
 
-              <input
-                type="password"
+              <PasswordInput
                 name="password"
                 placeholder="At least 6 characters"
                 value={formData.password}
                 onChange={handleChange}
                 minLength={6}
                 required
+                autoComplete="new-password"
               />
             </div>
 
@@ -163,10 +165,6 @@ const Register = () => {
             <p>Already have an account?</p>
             <Link to="/login">Sign In</Link>
           </div>
-
-          <Link to="/" className="register-home-link">
-            ← Back to Home
-          </Link>
 
         </div>
       </div>

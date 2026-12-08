@@ -1,11 +1,16 @@
-
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import "./Profile.css";
+
+const API_URL = "http://localhost:5000";
 
 function Profile() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [photoMessage, setPhotoMessage] = useState("");
+  const [photoError, setPhotoError] = useState("");
 
   useEffect(() => {
     try {
@@ -23,23 +28,94 @@ function Profile() {
     }
   }, [navigate]);
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    navigate("/login");
+  const handlePhotoChange = async (event) => {
+    const file = event.target.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      setPhotoError("Please choose an image file.");
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setPhotoError("The image must be 5 MB or smaller.");
+      event.target.value = "";
+      return;
+    }
+
+    const data = new FormData();
+    data.append("image", file);
+
+    try {
+      setUploading(true);
+      setPhotoError("");
+      setPhotoMessage("");
+
+      const response = await axios.patch(
+        `${API_URL}/api/auth/profile-picture`,
+        data,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        }
+      );
+
+      const updatedUser = {
+        ...user,
+        ...response.data.data,
+      };
+
+      setUser(updatedUser);
+      localStorage.setItem("user", JSON.stringify(updatedUser));
+      setPhotoMessage("Profile picture updated successfully.");
+    } catch (error) {
+      setPhotoError(
+        error.response?.data?.message || "Unable to upload your profile picture."
+      );
+    } finally {
+      setUploading(false);
+      event.target.value = "";
+    }
   };
 
-  if (!user) return <div className="profile-loading">Loading profile...</div>;
+  if (!user) {
+    return <div className="profile-loading">Loading profile...</div>;
+  }
 
   return (
     <div className="profile-page">
-    
-
       <main className="profile-content">
         <section className="profile-card">
           <div className="profile-avatar">
-            {(user.name || "U").charAt(0).toUpperCase()}
+            {user.profileImage ? (
+              <img
+                src={`${API_URL}/uploads/${user.profileImage}`}
+                alt={`${user.name || "User"} profile`}
+              />
+            ) : (
+              (user.name || "U").charAt(0).toUpperCase()
+            )}
           </div>
+
+          <label className="profile-photo-button" htmlFor="profile-photo-input">
+            {uploading ? "Uploading..." : user.profileImage ? "Change Photo" : "Upload Profile Photo"}
+          </label>
+          <input
+            id="profile-photo-input"
+            className="profile-photo-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handlePhotoChange}
+            disabled={uploading}
+          />
+          <p className="profile-photo-hint">JPG, PNG or WEBP. Maximum size: 5 MB.</p>
+          {photoError && <p className="profile-photo-error">{photoError}</p>}
+          {photoMessage && <p className="profile-photo-success">{photoMessage}</p>}
 
           <p className="profile-label">MY ACCOUNT</p>
           <h1>Welcome, {user.name || "User"}!</h1>
@@ -62,23 +138,9 @@ function Profile() {
 
             <div className="profile-info-item">
               <span>Account Role</span>
-              <strong>{user.role || "User"}</strong>
+              <strong>{user.role || "Student"}</strong>
             </div>
           </div>
-
-          <div className="profile-actions">
-            <Link to="/search" className="profile-action primary-action">
-              Search Lost & Found Items
-            </Link>
-
-            <Link to="/reviews" className="profile-action secondary-action">
-              Go to Reviews
-            </Link>
-          </div>
-
-          <button className="profile-logout" onClick={handleLogout}>
-            Logout
-          </button>
         </section>
       </main>
 
