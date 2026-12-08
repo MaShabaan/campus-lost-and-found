@@ -1,4 +1,5 @@
 const Item = require('../models/Item');
+const Claim = require('../models/Claim');
 
 const createItem = async (req, res) => {
   try {
@@ -8,7 +9,6 @@ const createItem = async (req, res) => {
       req.body.image = req.file.filename;
     }
 
-    // The user cannot choose the item's status when creating it.
     req.body.status = 'Active';
 
     const item = await Item.create(req.body);
@@ -89,8 +89,6 @@ const getSingleItem = async (req, res) => {
   }
 };
 
-// Owners may edit item details, but only Staff can change its status
-// through the claim approval and return process.
 const updateItem = async (req, res) => {
   try {
     const item = await Item.findById(req.params.id);
@@ -166,7 +164,6 @@ const deleteItem = async (req, res) => {
       });
     }
 
-    const Claim = require('../models/Claim');
     const relatedClaims = await Claim.countDocuments({ item: item._id });
 
     if (relatedClaims > 0 && !isStaff) {
@@ -176,8 +173,6 @@ const deleteItem = async (req, res) => {
       });
     }
 
-    // Staff can remove any published item. Its related claims are removed
-    // as well so that the system does not keep requests for a missing item.
     if (isStaff) {
       await Claim.deleteMany({ item: item._id });
     }
@@ -196,10 +191,62 @@ const deleteItem = async (req, res) => {
   }
 };
 
+const addToCart = async (req, res) => {
+  try {
+    const item = await Item.findById(req.params.id);
+
+    if (!item) {
+      return res.status(404).json({ success: false, message: 'Item not found' });
+    }
+
+    if (item.cart.includes(req.user._id)) {
+      return res.status(400).json({ success: false, message: 'Item already in cart' });
+    }
+
+    item.cart.push(req.user._id);
+    await item.save();
+
+    res.status(200).json({ success: true, message: 'Item added to cart' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+const getCartItems = async (req, res) => {
+  try {
+    const items = await Item.find({ cart: req.user._id }).populate('user', 'name email');
+    res.status(200).json({ success: true, count: items.length, data: items });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+const removeFromCart = async (req, res) => {
+  try {
+    const item = await Item.findById(req.params.id);
+
+    if (!item) {
+      return res.status(404).json({ success: false, message: 'Item not found' });
+    }
+
+    item.cart = item.cart.filter(
+      (userId) => userId.toString() !== req.user._id.toString()
+    );
+    await item.save();
+
+    res.status(200).json({ success: true, message: 'Item removed from cart' });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 module.exports = {
   createItem,
   getItems,
   getSingleItem,
   updateItem,
   deleteItem,
+  addToCart,
+  getCartItems,
+  removeFromCart,
 };

@@ -1,4 +1,3 @@
-
 const express = require('express');
 const router = express.Router();
 
@@ -8,10 +7,17 @@ const {
   getSingleItem,
   updateItem,
   deleteItem,
+  addToCart,
+  getCartItems,
+  removeFromCart,
 } = require('../controllers/itemController');
 
 const { protect } = require('../middleware/authMiddleware');
 const upload = require('../middleware/uploadMiddleware');
+
+router.get('/cart/my', protect, getCartItems);
+router.post('/cart/:id', protect, addToCart);
+router.delete('/cart/:id', protect, removeFromCart);
 
 // Item routes
 router.route('/')
