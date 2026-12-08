@@ -2,6 +2,7 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 import "./Login.css";
+import PasswordInput from "../PasswordInput";
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -26,19 +27,21 @@ const Login = () => {
     setLoading(true);
 
     try {
-      const res = await axios.post(
+      const response = await axios.post(
         "http://localhost:5000/api/auth/login",
         formData
       );
 
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(res.data));
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("user", JSON.stringify(response.data));
 
-      navigate("/home");
+      if (response.data.mustChangePassword) {
+        navigate("/change-password");
+      } else {
+        navigate("/home");
+      }
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Invalid credentials"
-      );
+      setError(err.response?.data?.message || "Invalid credentials.");
     } finally {
       setLoading(false);
     }
@@ -46,7 +49,6 @@ const Login = () => {
 
   return (
     <div className="login-page">
-
       <div className="login-welcome">
         <Link to="/" className="login-brand">
           Campus <span>Lost & Found</span>
@@ -54,46 +56,31 @@ const Login = () => {
 
         <div className="welcome-content">
           <div className="welcome-icon">🔎</div>
-
           <h1>Welcome Back!</h1>
-
           <p>
-            Find what you've lost and help others
-            reconnect with their belongings.
+            Find what you've lost and help others reconnect with their belongings.
           </p>
-
           <div className="welcome-decoration">
             Your campus community starts here.
           </div>
         </div>
 
-        <span className="welcome-footer">
-          © 2026 Campus Lost & Found
-        </span>
+        <span className="welcome-footer">© 2026 Campus Lost & Found</span>
       </div>
 
       <div className="login-form-section">
         <div className="login-box">
-
           <div className="login-heading">
-            <span className="login-small-title">
-              WELCOME BACK
-            </span>
-
+            <span className="login-small-title">WELCOME BACK</span>
             <h2>Sign In</h2>
-
             <p>Enter your details to access your account.</p>
           </div>
 
-          {error && (
-            <div className="login-error">{error}</div>
-          )}
+          {error && <div className="login-error">{error}</div>}
 
           <form onSubmit={handleSubmit}>
-
             <div className="login-field">
               <label>Email Address</label>
-
               <input
                 type="email"
                 name="email"
@@ -106,14 +93,13 @@ const Login = () => {
 
             <div className="login-field">
               <label>Password</label>
-
-              <input
-                type="password"
+              <PasswordInput
                 name="password"
                 placeholder="Enter your password"
                 value={formData.password}
                 onChange={handleChange}
                 required
+                autoComplete="current-password"
               />
             </div>
 
@@ -124,21 +110,14 @@ const Login = () => {
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>
-
           </form>
 
           <div className="login-register">
             <p>Don't have an account?</p>
             <Link to="/register">Create an Account</Link>
           </div>
-
-          <Link to="/" className="login-home-link">
-            ← Back to Home
-          </Link>
-
         </div>
       </div>
-
     </div>
   );
 };

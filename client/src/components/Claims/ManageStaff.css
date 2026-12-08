@@ -1,0 +1,197 @@
+.manage-staff-page {
+  min-height: 100vh;
+  padding-bottom: 55px;
+  background: #f5f6f9;
+}
+
+.manage-staff-header {
+  padding: 45px 20px;
+  text-align: center;
+  background: white;
+}
+
+.manage-staff-header span {
+  color: #98784f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.manage-staff-header h1 {
+  margin: 10px 0;
+  color: #172b4d;
+  font-size: 32px;
+}
+
+.manage-staff-header p {
+  color: #788397;
+}
+
+.manage-staff-container {
+  width: 90%;
+  max-width: 950px;
+  margin: 35px auto;
+}
+
+.add-staff-card,
+.staff-list-section {
+  padding: 28px;
+  margin-bottom: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.add-staff-card h2,
+.staff-list-heading h2 {
+  color: #172b4d;
+}
+
+.add-staff-card > p {
+  margin: 10px 0 22px;
+  color: #788397;
+  line-height: 1.7;
+}
+
+.add-staff-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-staff-card label {
+  margin-top: 8px;
+  color: #172b4d;
+  font-weight: 600;
+}
+
+.add-staff-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce1e9;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.add-staff-card form > button {
+  margin-top: 15px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #172b4d;
+  color: white;
+  font-weight: 700;
+}
+
+.add-staff-card form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.manage-staff-error,
+.manage-staff-success {
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+.manage-staff-error {
+  color: #b94242;
+  background: #fdeaea;
+}
+
+.manage-staff-success {
+  color: #217b53;
+  background: #e8f5ed;
+}
+
+.staff-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.staff-list-heading span {
+  color: #788397;
+  font-size: 13px;
+}
+
+.staff-members-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.staff-member-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0;
+  border-top: 1px solid #edf0f5;
+}
+
+.staff-member-row h3 {
+  color: #172b4d;
+  font-size: 16px;
+}
+
+.staff-member-row p {
+  margin-top: 4px;
+  color: #788397;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.staff-member-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: flex-end;
+}
+
+.staff-member-labels span {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.staff-manager-label {
+  color: #98702f;
+  background: #fff3dd;
+}
+
+.staff-normal-label {
+  color: #3d659d;
+  background: #e9f0fb;
+}
+
+.staff-password-label {
+  color: #b94242;
+  background: #fdeaea;
+}
+
+.manage-staff-empty {
+  padding: 25px 10px;
+  color: #788397;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .add-staff-card,
+  .staff-list-section {
+    padding: 20px;
+  }
+
+  .staff-member-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .staff-member-labels {
+    justify-content: flex-start;
+  }
+}

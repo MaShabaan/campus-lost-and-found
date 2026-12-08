@@ -1,23 +1,20 @@
-
 .home-navbar {
   width: 100%;
   min-height: 70px;
-  background-color: #fff;
+  background: linear-gradient(110deg, #172b4d, #304b72);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 10px 55px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 12px rgba(23, 43, 77, 0.2);
   box-sizing: border-box;
 }
 
 .home-logo {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 3px;
   text-decoration: none;
-  color: #176b45;
+  color: #fff;
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
@@ -37,46 +34,41 @@
 
 .home-nav-links a,
 .nav-logout {
-  color: #374151;
+  color: #fff;
   text-decoration: none;
   font-size: 17px;
   font-weight: 500;
   background: none;
   border: none;
   cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .home-nav-links a:hover,
 .nav-logout:hover {
-  color: #176b45;
+  color: #d7b98c;
 }
 
 .home-nav-links .nav-active {
-  color: #176b45;
+  color: #d7b98c;
   font-weight: 700;
+  border-bottom: 2px solid #d7b98c;
+  padding-bottom: 5px;
 }
 
 .nav-register {
-  background-color: #176b45 !important;
-  color: white !important;
+  background: #d7b98c !important;
+  color: #172b4d !important;
   padding: 10px 22px;
   border-radius: 7px;
 }
 
 .nav-register:hover {
-  background-color: #105437 !important;
-}
-
-.nav-user {
-  color: #176b45;
-  font-size: 16px;
-  font-weight: 600;
-  border-left: 1px solid #ddd;
-  padding-left: 20px;
+  background: #e3cba9 !important;
 }
 
 .nav-logout {
-  color: #176b45;
+  color: #fff;
   font-weight: 600;
 }
 

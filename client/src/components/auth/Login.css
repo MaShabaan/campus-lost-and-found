@@ -7,9 +7,6 @@
   grid-template-columns: 1.05fr 0.95fr;
   background: #f5f6f9;
   font-family: "Segoe UI", Tahoma, sans-serif;
-  .login-page {
-  background: red !important;
-}
 }
 
 /* Left Side */

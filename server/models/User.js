@@ -7,15 +7,20 @@ const userSchema = new mongoose.Schema(
       required: [true, 'Please add a name'],
       trim: true,
     },
+    profileImage: {
+      type: String,
+      default: '',
+    },
     email: {
       type: String,
       required: [true, 'Please add an email'],
       unique: true,
+      lowercase: true,
+      trim: true,
       match: [
         /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
         'Please add a valid email',
       ],
-      lowercase: true,
     },
     password: {
       type: String,
@@ -24,8 +29,24 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ['student', 'staff', 'admin'],
+      enum: ['student', 'staff'],
       default: 'student',
+    },
+    canManageStaff: {
+      type: Boolean,
+      default: false,
+    },
+    mustChangePassword: {
+      type: Boolean,
+      default: false,
+    },
+    isBlocked: {
+      type: Boolean,
+      default: false,
+    },
+    blockedReason: {
+      type: String,
+      default: '',
     },
   },
   {

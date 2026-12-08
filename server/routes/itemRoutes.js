@@ -7,7 +7,7 @@ const {
   getItems,
   getSingleItem,
   updateItem,
-  deleteItem
+  deleteItem,
 } = require('../controllers/itemController');
 
 const { protect } = require('../middleware/authMiddleware');
@@ -15,11 +15,11 @@ const upload = require('../middleware/uploadMiddleware');
 
 // Item routes
 router.route('/')
-  .get(getItems)
+  .get(protect, getItems)
   .post(protect, upload.single('image'), createItem);
 
 router.route('/:id')
-  .get(getSingleItem)
+  .get(protect, getSingleItem)
   .put(protect, updateItem)
   .delete(protect, deleteItem);
 

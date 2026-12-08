@@ -1,0 +1,288 @@
+.staff-claims-page {
+  min-height: 100vh;
+  background: #f5f6f9;
+  padding-bottom: 50px;
+}
+
+.staff-claims-header {
+  text-align: center;
+  padding: 45px 20px;
+  background: white;
+}
+
+.staff-claims-header h1 {
+  color: #172b4d;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.staff-claims-header p {
+  color: #788397;
+}
+
+.staff-claims-container {
+  max-width: 950px;
+  width: 90%;
+  margin: 35px auto;
+}
+
+.staff-claims-count {
+  color: #172b4d;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.staff-claim-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.staff-claim-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.staff-claim-heading h2 {
+  color: #172b4d;
+}
+
+.staff-status {
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.staff-status.pending {
+  background: #fff3dd;
+  color: #98702f;
+}
+
+.staff-status.approved {
+  background: #e4f5eb;
+  color: #21845b;
+}
+
+.staff-status.rejected {
+  background: #fdeaea;
+  color: #b94242;
+}
+
+.staff-status.returned {
+  background: #e9f0fb;
+  color: #3d659d;
+}
+
+.staff-claim-info {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 22px;
+}
+
+.staff-claim-info img,
+.staff-no-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #edf0f5;
+}
+
+.staff-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #788397;
+}
+
+.staff-claim-info h3,
+.student-explanation h3 {
+  color: #172b4d;
+  font-size: 16px;
+  margin: 8px 0 12px;
+}
+
+.staff-claim-info p {
+  color: #657084;
+  line-height: 1.7;
+  font-size: 14px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.student-explanation {
+  margin-top: 22px;
+  background: #f5f6f9;
+  padding: 18px;
+  border-radius: 9px;
+}
+
+.student-explanation p {
+  color: #657084;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.staff-old-note {
+  margin-top: 15px;
+  color: #657084;
+}
+
+.staff-decision,
+.staff-return-section {
+  margin-top: 22px;
+}
+
+.staff-decision label {
+  display: block;
+  color: #172b4d;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.staff-decision textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  border: 1px solid #dce1e9;
+  border-radius: 8px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.staff-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.staff-buttons button,
+.return-button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.staff-buttons button:disabled,
+.return-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.approve-button,
+.return-button {
+  background: #21845b;
+}
+
+.reject-button {
+  background: #b94242;
+}
+
+.staff-return-section p {
+  color: #657084;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.staff-finished {
+  margin-top: 20px;
+  color: #788397;
+}
+
+.staff-error,
+.staff-success {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.staff-error {
+  color: #b94242;
+  background: #fdeaea;
+}
+
+.staff-success {
+  color: #217b53;
+  background: #e8f5ed;
+}
+
+.staff-empty,
+.staff-loading {
+  text-align: center;
+  background: white;
+  padding: 50px 20px;
+  border-radius: 10px;
+  color: #788397;
+}
+
+.staff-empty h2 {
+  color: #172b4d;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 650px) {
+  .staff-claim-info {
+    grid-template-columns: 1fr;
+  }
+
+  .staff-claim-info img,
+  .staff-no-image {
+    max-width: 300px;
+  }
+
+  .staff-claim-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .staff-buttons {
+    flex-direction: column;
+  }
+
+  .staff-buttons button {
+    width: 100%;
+  }
+}
+
+.staff-block-section {
+  margin-top: 18px;
+}
+
+.staff-blocked-label {
+  margin-bottom: 10px;
+  color: #b94242;
+  font-size: 14px;
+}
+
+.block-button,
+.unblock-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.block-button {
+  background: #b94242;
+}
+
+.unblock-button {
+  background: #3d659d;
+}
+
+.block-button:disabled,
+.unblock-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
